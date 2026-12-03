@@ -51,9 +51,9 @@ export async function onRequestPost({ request, env, waitUntil }) {
       .join('');
     const firm = answers.firm ? ` (${answers.firm})` : '';
     const event = await createEvent(env, {
-      subject: `${type.title}: ${name}${firm} + Paxros`,
+      subject: type.online ? `${type.title}: ${name}${firm} + Paxros` : `${type.title}: ${name}`,
       bodyHtml: `<p>${escapeHtml(type.description)}</p>${detailRows}<p>Booked through paxros.com/book. Need a different time? Reply to this invite or email nathan.victor@paxros.com.</p>`,
-      start, end, attendee: { name, email },
+      start, end, attendee: { name, email }, online: type.online,
     });
     log('booked', { type: type.key, start: start.toISOString(), eventId: event?.id });
 

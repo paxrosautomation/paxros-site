@@ -89,15 +89,15 @@ export async function listBookingStarts(env, start, end) {
     .map((e) => new Date(e.start.dateTime + 'Z'));
 }
 
-export async function createEvent(env, { subject, bodyHtml, start, end, attendee }) {
+export async function createEvent(env, { subject, bodyHtml, start, end, attendee, online = true }) {
+  const meeting = online ? { isOnlineMeeting: true, onlineMeetingProvider: 'teamsForBusiness' } : {};
   return graph(env, 'POST', `${user(env)}/events`, {
     subject,
     body: { contentType: 'HTML', content: bodyHtml },
     start: { dateTime: start.toISOString().slice(0, 19), timeZone: 'UTC' },
     end: { dateTime: end.toISOString().slice(0, 19), timeZone: 'UTC' },
     attendees: [{ emailAddress: { address: attendee.email, name: attendee.name }, type: 'required' }],
-    isOnlineMeeting: true,
-    onlineMeetingProvider: 'teamsForBusiness',
+    ...meeting,
     allowNewTimeProposals: true,
     categories: ['Paxros booking'],
     showAs: 'busy',

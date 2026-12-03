@@ -14,12 +14,13 @@ const DEFAULTS = {
   maxDaysAhead: 30,        // how far ahead people can book
   maxPerDay: 4,            // cap on meetings booked through these links per day
   blockedDates: ['2026-12-24', '2026-12-25', '2026-12-31', '2027-01-01'], // "YYYY-MM-DD", no bookings
-  hours: {                 // when this type may be booked
-    1: [['09:00', '17:00']],
-    2: [['09:00', '17:00']],
-    3: [['09:00', '17:00']],
-    4: [['09:00', '17:00']],
-    5: [['09:00', '17:00']],
+  online: true,            // true: Teams meeting in the invite; false: in person / no Teams link
+  hours: {                 // when this type may be booked (weekdays)
+    1: [['06:00', '21:00']],
+    2: [['06:00', '21:00']],
+    3: [['06:00', '21:00']],
+    4: [['06:00', '21:00']],
+    5: [['06:00', '21:00']],
   },
 };
 
@@ -75,6 +76,24 @@ export const MEETING_TYPES = {
       { id: 'agenda', label: 'What should we cover?', type: 'textarea', required: false },
     ],
   },
+  hangout: {
+    title: 'Hang out with Nate',
+    eyebrow: 'Friends',
+    headline: "Let's hang out.",
+    description: "Grab a time that works and I'll see you there.",
+    minutes: 60,
+    listed: false,
+    online: false,
+    minNoticeHours: 12,
+    hours: {               // every day, weekends included
+      0: [['06:00', '21:00']], 1: [['06:00', '21:00']], 2: [['06:00', '21:00']],
+      3: [['06:00', '21:00']], 4: [['06:00', '21:00']], 5: [['06:00', '21:00']],
+      6: [['06:00', '21:00']],
+    },
+    questions: [
+      { id: 'plan', label: 'What are we doing? (and where)', type: 'textarea', required: false },
+    ],
+  },
 };
 
 export function getType(key) {
@@ -87,7 +106,7 @@ export function getType(key) {
 export function publicType(t) {
   return {
     key: t.key, title: t.title, eyebrow: t.eyebrow, headline: t.headline,
-    description: t.description, minutes: t.minutes, questions: t.questions,
+    description: t.description, minutes: t.minutes, questions: t.questions, online: t.online,
     ownerTimeZone: OWNER_TIME_ZONE,
   };
 }
