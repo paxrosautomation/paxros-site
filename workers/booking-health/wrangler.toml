@@ -1,0 +1,14 @@
+name = "paxros-booking-health"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+# Every 6 hours (UTC): 03:00, 09:00, 15:00, 21:00. The 15:00 run also emails warnings.
+[triggers]
+crons = ["0 3,9,15,21 * * *"]
+
+[vars]
+SITE_URL = "https://paxros.com"
+
+# Secrets (set with `npx wrangler secret put NAME` or in the Cloudflare dashboard):
+#   HEALTH_KEY         same value as the Pages project's HEALTH_KEY
+#   ALERT_WEBHOOK_URL  optional backup channel, e.g. https://ntfy.sh/<your-private-topic>

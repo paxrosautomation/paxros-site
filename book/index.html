@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Book a call · Paxros</title>
+<meta name="description" content="Book time with Nate Victor at Paxros.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  --ink:#111827; --paper:#ffffff; --mist:#f4f5f8; --line:#dfe2e8;
+  --slate:#565e6e; --coral:#f2795b; --coral-text:#b4462a; --coral-wash:#fcebe5;
+  --bg:var(--paper); --fg:var(--ink); --muted:var(--slate); --panel:var(--mist);
+  --ring:var(--ink); --link:var(--coral-text); --wash:var(--coral-wash); --wash-line:#f4c6b8;
+  --display:'Bricolage Grotesque','Helvetica Neue',Arial,sans-serif;
+  --body:'Instrument Sans','Segoe UI',Arial,sans-serif;
+  --wrap:1120px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d121c; --fg:#eef0f4; --muted:#a9b0be; --panel:#161d2a; --line:#273041;
+  --ring:#ffffff; --link:#f59a82; --wash:#2a1b18; --wash-line:#5a3226; color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--panel);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--link)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+h1,h2{font-family:var(--display);font-weight:700;letter-spacing:-0.025em;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-inline:max(20px,env(safe-area-inset-left,0px))}
+header.top{background:var(--bg);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--fg);text-decoration:none}
+.brand span{font-family:var(--display);font-weight:700;font-size:25px;letter-spacing:-0.03em;line-height:1}
+.back{font-size:15px;font-weight:500;color:var(--fg)}
+main{flex:1}
+main .wrap{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start;padding-block:48px 56px}
+.intro{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:20px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--link)}
+.intro h1{font-size:clamp(32px,4vw,44px)}
+.lede{font-size:17px;color:var(--muted)}
+.host{display:flex;align-items:center;gap:14px;padding:16px;background:var(--bg);border:1px solid var(--line);border-radius:14px}
+.avatar{width:52px;height:52px;border-radius:50%;background:var(--fg);color:var(--bg);display:grid;place-items:center;font:700 18px var(--display);flex:none}
+.host strong{display:block;font-size:15px}
+.host span{font-size:14px;color:var(--muted)}
+.facts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:15px}
+.facts li{display:flex;gap:10px;align-items:center}
+.facts svg{flex:none;stroke:var(--fg)}
+.card{flex:999 1 560px;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:28px;display:flex;flex-wrap:wrap;gap:28px}
+.cal{flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.cal-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cal-head h2,.times h2{font-size:20px}
+.navbtns{display:flex;gap:6px}
+.icon-btn{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg);display:grid;place-items:center;cursor:pointer}
+.icon-btn:disabled{opacity:.35;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center}
+.dow{font-size:12px;font-weight:600;color:var(--muted)}
+.day{height:44px;border-radius:10px;font:600 15px var(--body);border:1px solid transparent;background:none;color:var(--muted);opacity:.55}
+.day.open{border-color:var(--wash-line);background:var(--wash);color:var(--fg);opacity:1;cursor:pointer}
+.day.open:hover{border-color:var(--coral)}
+.day.sel{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.tz{font-size:13px;color:var(--muted)}
+.times{flex:1 1 230px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.slot-list{display:flex;flex-direction:column;gap:8px;max-height:360px;overflow-y:auto;padding-right:4px}
+.slot{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:600 15px var(--body);cursor:pointer}
+.slot:hover{border-color:var(--fg)}
+.slot.sel{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.muted{color:var(--muted);font-size:14px}
+form{display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:14px;background:var(--wash);margin-top:6px}
+form .summary{font-size:14px}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:500}
+input,textarea{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:15px var(--body);background:var(--bg);color:var(--fg)}
+textarea{min-height:80px;resize:vertical}
+.err{color:var(--link);font-size:13px;font-weight:500}
+.hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.submit{min-height:48px;border:none;border-radius:999px;background:var(--fg);color:var(--bg);font:600 15px var(--body);cursor:pointer}
+.submit:disabled{opacity:.6;cursor:progress}
+.notice{flex:1 1 100%;padding:28px;text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center}
+.notice h2{font-size:26px}
+.check{width:56px;height:56px;border-radius:50%;background:var(--wash);display:grid;place-items:center}
+footer.foot{background:#111827;color:#c9ceda;font-size:14px}
+footer.foot .wrap{padding-block:22px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer.foot strong{font-family:var(--display);color:#fff}
+footer.foot a{color:#c9ceda}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Paxros home">
+      <svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true"><path d="M82.51 40.06 A34 34 0 1 1 59.94 17.49" fill="none" stroke="var(--ring)" stroke-width="13" stroke-linecap="round"/><circle cx="74.04" cy="25.96" r="8.5" fill="#f2795b"/></svg>
+      <span>Paxros</span>
+    </a>
+    <a class="back" href="/">← Back to paxros.com</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="intro">
+      <div class="eyebrow" id="eyebrow">Book a call</div>
+      <h1 id="headline">Book time with Paxros.</h1>
+      <p class="lede" id="description"></p>
+      <div class="host">
+        <div class="avatar" aria-hidden="true">NV</div>
+        <div><strong>Nathan Victor, MHA, LSSBB</strong><span>Founder, Paxros · Fractional AI Strategy Lead</span></div>
+      </div>
+      <ul class="facts">
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="length">—</span></li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>Microsoft Teams (link in your invite)</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span id="tzfact">Times shown in your time zone</span></li>
+      </ul>
+    </section>
+
+    <section class="card" aria-live="polite">
+      <div class="cal" id="calPane">
+        <div class="cal-head">
+          <h2 id="monthLabel">Loading…</h2>
+          <div class="navbtns">
+            <button class="icon-btn" id="prevMonth" aria-label="Previous month" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+            <button class="icon-btn" id="nextMonth" aria-label="Next month" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+          </div>
+        </div>
+        <div class="grid" aria-hidden="true"><span class="dow">SUN</span><span class="dow">MON</span><span class="dow">TUE</span><span class="dow">WED</span><span class="dow">THU</span><span class="dow">FRI</span><span class="dow">SAT</span></div>
+        <div class="grid" id="days" role="group" aria-label="Dates"></div>
+        <p class="tz" id="tzLabel"></p>
+      </div>
+
+      <div class="times" id="timesPane">
+        <h2 id="dayLabel">Pick a date</h2>
+        <p class="muted" id="timesHint">Open days are highlighted.</p>
+        <div class="slot-list" id="slots" role="group" aria-label="Times"></div>
+        <form id="form" hidden novalidate>
+          <p class="summary"><strong id="summary"></strong><br><span id="summaryLen"></span> · Microsoft Teams</p>
+          <label>Name<input name="name" autocomplete="name" required></label>
+          <span class="err" data-err="name" hidden></span>
+          <label>Work email<input name="email" type="email" autocomplete="email" required></label>
+          <span class="err" data-err="email" hidden></span>
+          <div id="questions"></div>
+          <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+          <p class="err" id="formError" hidden></p>
+          <button class="submit" type="submit" id="submitBtn">Confirm booking</button>
+        </form>
+      </div>
+
+      <div class="notice" id="done" hidden>
+        <div class="check"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--link)" stroke-width="2.6" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></div>
+        <h2>You're booked.</h2>
+        <p id="doneText"></p>
+        <p class="muted">A calendar invite with the Teams link is on its way to your inbox. Need to change it? Reply to the invite.</p>
+      </div>
+
+      <div class="notice" id="offline" hidden>
+        <h2>Online booking is taking a break.</h2>
+        <p>Email <a href="mailto:nathan.victor@paxros.com">nathan.victor@paxros.com</a> or call 385-465-9462 and we'll find a time.</p>
+      </div>
+
+      <div class="notice" id="notfound" hidden>
+        <h2>That booking link doesn't exist.</h2>
+        <p><a href="/book">Book an intro call</a> instead, or email <a href="mailto:nathan.victor@paxros.com">nathan.victor@paxros.com</a>.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap"><strong>AI done right. Work made human.</strong><span><a href="mailto:nathan.victor@paxros.com">nathan.victor@paxros.com</a> · 385-465-9462</span></div>
+</footer>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const typeKey = (location.pathname.replace(/\/+$/, '').split('/')[2] || 'strategy').toLowerCase();
+  const visitorTz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+  const state = { type: null, byDay: new Map(), months: [], monthIdx: 0, day: null, slot: null };
+
+  const dayKey = (d) => new Intl.DateTimeFormat('en-CA', { timeZone: visitorTz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+  const fmtTime = (d) => d.toLocaleTimeString('en-US', { timeZone: visitorTz, hour: 'numeric', minute: '2-digit' });
+  const fmtDay = (k) => { const [y, m, d] = k.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d, 12)).toLocaleDateString('en-US', { timeZone: 'UTC', weekday: 'long', month: 'long', day: 'numeric' }); };
+  const tzName = new Intl.DateTimeFormat('en-US', { timeZone: visitorTz, timeZoneName: 'long' }).formatToParts(new Date()).find((p) => p.type === 'timeZoneName')?.value || visitorTz;
+
+  function show(id) { ['calPane', 'timesPane', 'done', 'offline', 'notfound'].forEach((x) => { $(x).hidden = !id.includes(x); }); }
+
+  async function load() {
+    let res, data;
+    try { res = await fetch(`/api/availability?type=${encodeURIComponent(typeKey)}`); data = await res.json(); }
+    catch { show(['offline']); return; }
+    if (res.status === 404) { show(['notfound']); document.title = 'Booking link not found · Paxros'; return; }
+    if (data.type) applyType(data.type);
+    if (!res.ok || data.unavailable) { show(['offline']); return; }
+    state.byDay = new Map();
+    for (const iso of data.slots) { const d = new Date(iso); const k = dayKey(d); if (!state.byDay.has(k)) state.byDay.set(k, []); state.byDay.get(k).push(d); }
+    const keys = [...state.byDay.keys()].sort();
+    const first = keys[0] || dayKey(new Date()); const last = keys[keys.length - 1] || first;
+    state.months = []; let [y, m] = first.split('-').map(Number); const [ly, lm] = last.split('-').map(Number);
+    while (y < ly || (y === ly && m <= lm)) { state.months.push([y, m]); m++; if (m > 12) { m = 1; y++; } }
+    state.monthIdx = 0;
+    $('tzLabel').textContent = `Times shown in ${tzName}.`;
+    $('tzfact').textContent = `Times shown in your time zone (${tzName})`;
+    if (!keys.length) { $('timesHint').textContent = 'No open times right now. Email nathan.victor@paxros.com and we\'ll find one.'; }
+    renderMonth();
+    if (keys.length) pickDay(keys[0]);
+  }
+
+  function applyType(t) {
+    state.type = t;
+    $('eyebrow').textContent = t.eyebrow;
+    $('headline').textContent = t.headline;
+    $('description').textContent = t.description;
+    $('length').textContent = `${t.minutes} minutes`;
+    $('summaryLen').textContent = `${t.minutes} min`;
+    document.title = `${t.title} · Paxros`;
+    const qs = $('questions'); qs.innerHTML = '';
+    for (const q of t.questions) {
+      const label = document.createElement('label'); label.textContent = q.label + (q.required ? '' : ' (optional)');
+      const field = document.createElement(q.type === 'textarea' ? 'textarea' : 'input');
+      field.name = 'q_' + q.id; if (q.required) field.required = true;
+      label.appendChild(field); qs.appendChild(label);
+      const err = document.createElement('span'); err.className = 'err'; err.dataset.err = q.id; err.hidden = true; qs.appendChild(err);
+    }
+  }
+
+  function renderMonth() {
+    const [y, m] = state.months[state.monthIdx];
+    $('monthLabel').textContent = new Date(Date.UTC(y, m - 1, 1)).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', year: 'numeric' });
+    $('prevMonth').disabled = state.monthIdx === 0;
+    $('nextMonth').disabled = state.monthIdx >= state.months.length - 1;
+    const days = $('days'); days.innerHTML = '';
+    const lead = new Date(Date.UTC(y, m - 1, 1)).getUTCDay();
+    for (let i = 0; i < lead; i++) days.appendChild(document.createElement('span'));
+    const count = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    for (let d = 1; d <= count; d++) {
+      const k = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'day'; b.textContent = d;
+      if (state.byDay.has(k)) { b.classList.add('open'); b.setAttribute('aria-label', fmtDay(k) + ', available'); b.onclick = () => pickDay(k); }
+      else { b.disabled = true; b.setAttribute('aria-label', fmtDay(k) + ', unavailable'); }
+      if (k === state.day) { b.classList.add('sel'); b.setAttribute('aria-pressed', 'true'); }
+      days.appendChild(b);
+    }
+  }
+
+  function pickDay(k) {
+    state.day = k; state.slot = null; $('form').hidden = true;
+    const [y, m] = k.split('-').map(Number);
+    const idx = state.months.findIndex(([a, b]) => a === y && b === m); if (idx >= 0) state.monthIdx = idx;
+    renderMonth();
+    $('dayLabel').textContent = fmtDay(k);
+    $('timesHint').textContent = 'Pick a time that works.';
+    const list = $('slots'); list.innerHTML = '';
+    for (const d of state.byDay.get(k) || []) {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'slot'; b.textContent = fmtTime(d);
+      b.onclick = () => pickSlot(d, b); list.appendChild(b);
+    }
+  }
+
+  function pickSlot(d, btn) {
+    state.slot = d;
+    document.querySelectorAll('.slot').forEach((b) => { b.classList.toggle('sel', b === btn); b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+    $('summary').textContent = `${fmtDay(state.day)} at ${fmtTime(d)}`;
+    $('form').hidden = false; $('formError').hidden = true;
+    $('form').querySelector('input[name=name]').focus({ preventScroll: true });
+    $('form').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  $('prevMonth').onclick = () => { if (state.monthIdx > 0) { state.monthIdx--; renderMonth(); } };
+  $('nextMonth').onclick = () => { if (state.monthIdx < state.months.length - 1) { state.monthIdx++; renderMonth(); } };
+
+  $('form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const f = e.target; const fd = new FormData(f);
+    document.querySelectorAll('[data-err]').forEach((el) => { el.hidden = true; });
+    const answers = {}; for (const q of state.type.questions) answers[q.id] = fd.get('q_' + q.id) || '';
+    const payload = { type: state.type.key, start: state.slot.toISOString(), name: fd.get('name'), email: fd.get('email'), website: fd.get('website'), answers };
+    $('submitBtn').disabled = true; $('submitBtn').textContent = 'Booking…';
+    try {
+      const res = await fetch('/api/book', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok) {
+        $('doneText').textContent = `${state.type.title} with Nate Victor, ${fmtDay(state.day)} at ${fmtTime(state.slot)} (${tzName}).`;
+        show(['done']); return;
+      }
+      if (res.status === 422 && data.fields) {
+        for (const [k, msg] of Object.entries(data.fields)) { const el = document.querySelector(`[data-err="${k}"]`); if (el) { el.textContent = msg; el.hidden = false; } }
+      } else if (res.status === 409) {
+        const keep = state.day; await load(); if (state.byDay.has(keep)) pickDay(keep);
+        $('timesHint').textContent = 'That time was just taken. Here are the latest open times.';
+      } else {
+        $('formError').textContent = 'Something went wrong. Please try again, or email nathan.victor@paxros.com.'; $('formError').hidden = false;
+      }
+    } catch {
+      $('formError').textContent = 'Network problem. Please try again.'; $('formError').hidden = false;
+    } finally {
+      $('submitBtn').disabled = false; $('submitBtn').textContent = 'Confirm booking';
+    }
+  });
+
+  load();
+})();
+</script>
+</body>
+</html>
